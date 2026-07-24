@@ -34,26 +34,6 @@ Because the aggregate endpoint isn't documented or officially supported by IPMA,
 best-effort: it could change or disappear without notice, in which case the app will just always
 fall back to Open-Meteo.
 
-## Project structure
-
-```
-src/
-  types.ts                    API response & domain types (IPMA daily/aggregate + Open-Meteo)
-  data/locations.ts           static list of the 34 IPMA daily-forecast locations
-  data/weatherTypes.ts        IPMA weather-type descriptions, wind labels, icon mapping
-  data/wmoWeatherCodes.ts     Open-Meteo/WMO code descriptions + remap to IPMA weather types
-  lib/format.ts                date/text formatting helpers
-  lib/geoApiPt.ts              GeoAPI.pt client: município name -> INE codigoine
-  lib/ipmaAggregate.ts         IPMA public-data aggregate-endpoint client + ID computation
-  lib/openMeteo.ts             Open-Meteo geocoding + hourly forecast fetchers (fallback)
-  lib/useCityForecast.ts       hook: fetch 5-day IPMA forecast for one city
-  lib/useAggregatedDay.ts      hook: fetch all-cities IPMA forecast for one day
-  lib/useHourlySmart.ts        hook: IPMA-first hourly forecast with Open-Meteo fallback
-  components/                  SearchBox, QuickChips, Tabs, CityView, DayCard,
-                                MosaicView, DayPicker, Tile, HourlyView, HourCard,
-                                LocalitySearch, WeatherIcon
-  App.tsx, main.tsx, index.css
-```
 
 ## Run locally
 
