@@ -7,5 +7,5 @@ import react from "@vitejs/plugin-react";
 // or a custom domain, use "/" instead.
 export default defineConfig({
   plugins: [react()],
-  base: "/ipma-webapp/",
+  base: "/IPMA-WEATHER/",
 });
