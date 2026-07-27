@@ -169,6 +169,68 @@ button {
   position: relative;
 }
 
+.app-shell.app-shell-search {
+  max-width: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.app-layout {
+  display: block;
+  position: relative;
+}
+
+.app-layout.sidebar-expanded main {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.top-controls {
+  position: sticky;
+  top: 57px;
+  z-index: 29;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-right: 12px;
+}
+
+.sidebar-launcher {
+  position: static;
+  flex: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  background: rgba(22,39,52,.92);
+  color: var(--on-surface);
+  cursor: pointer;
+  box-shadow: var(--elevation-2);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.sidebar-launcher:hover,
+.sidebar-launcher:focus-visible {
+  background: rgba(87,184,224,.12);
+  border-color: rgba(87,184,224,.35);
+}
+
+.sidebar-launcher:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sidebar-launcher svg {
+  width: 22px;
+  height: 22px;
+}
+
 /* ---------- Top app bar ---------- */
 .app-bar {
   position: sticky;
@@ -204,9 +266,111 @@ button {
   color: var(--on-surface);
 }
 
-/* ---------- Search surface ---------- */
-.search-surface {
-  padding: 14px 20px 4px;
+.sidebar {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: 24;
+  width: min(360px, calc(100% - 40px));
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.sidebar-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(90,191,234,.14), transparent 40%),
+    linear-gradient(180deg, rgba(11,24,33,.92), rgba(11,24,33,.98));
+}
+
+.sidebar-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)), var(--surface-1);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: var(--radius-l);
+  box-shadow: var(--elevation-2);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: padding var(--transition), border-radius var(--transition), background var(--transition);
+}
+
+.sidebar-screen .sidebar-card {
+  width: min(960px, calc(100vw - 48px));
+  min-height: calc(100vh - 48px);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 36px;
+  box-shadow: var(--elevation-3);
+  content-max: None;
+}
+
+.sidebar-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.sidebar-screen .sidebar-content {
+  width: min(520px, 100%);
+}
+
+.sidebar-screen .sidebar-title {
+  font-size: clamp(28px, 4vw, 46px);
+}
+
+.sidebar-screen .sidebar-copy,
+.sidebar-screen .sidebar-helper {
+  font-size: 15px;
+}
+
+.sidebar-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.sidebar-title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+.sidebar-copy {
+  margin: 8px 0 16px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sidebar-helper {
+  margin: 0 0 18px;
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sidebar .search-wrap {
+  z-index: 2;
+}
+
+.sidebar .chips {
+  padding-bottom: 0;
 }
 
 .search-wrap {
@@ -670,9 +834,9 @@ footer a {
 .bottom-nav {
   position: static;
   width: 100%;
-  background: var(--surface-1);
+  background: transparent;
   box-shadow: none;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: none;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -770,13 +934,24 @@ footer a {
     padding-bottom: 0;
   }
 
+  .sidebar-launcher {
+    margin-right: max(20px, calc((100% - var(--content-max)) / 2));
+  }
+
   .app-bar,
   .bottom-nav,
-  .search-surface,
+  .top-controls,
   main,
   footer {
     padding-left: max(32px, calc((100% - var(--content-max)) / 2));
     padding-right: max(32px, calc((100% - var(--content-max)) / 2));
+  }
+
+  .top-controls {
+    top: 61px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-right: max(20px, calc((100% - var(--content-max)) / 2));
   }
 
   .app-bar {
@@ -807,14 +982,26 @@ footer a {
     gap: 16px;
   }
 
-  .search-surface {
+  .sidebar {
     padding-top: 20px;
   }
-  .search-box {
-    max-width: 560px;
+
+  .sidebar-screen {
+    padding: 0;
   }
-  .search-wrap {
-    max-width: 560px;
+
+  .sidebar-card {
+    max-width: none;
+  }
+
+  .sidebar-screen .sidebar-card {
+    width: min(1120px, calc(100vw - 96px));
+    min-height: calc(100vh - 96px);
+    padding: 56px;
+  }
+
+  .sidebar {
+    top: 18px;
   }
 }
 

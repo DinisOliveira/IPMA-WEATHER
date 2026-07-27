@@ -33,7 +33,6 @@ const ICONS: Record<TabKey, ReactElement> = {
 };
 
 const TABS: { key: TabKey; label: string }[] = [
-  { key: "city", label: "Previsão" },
   { key: "mosaic", label: "Visão Geral" },
 ];
 
@@ -44,7 +43,6 @@ export default function BottomNav({ active, onChange }: Props) {
         <button
           key={tab.key}
           role="tab"
-          aria-selected={active === tab.key}
           className={"nav-item" + (active === tab.key ? " active" : "")}
           onClick={() => onChange(tab.key)}
         >

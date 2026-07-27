@@ -1,11 +1,10 @@
 import { useState } from "react";
 import type { ForecastTarget, Location, TabKey } from "./types";
 import { findLocation, DEFAULT_LOCATION_ID } from "./data/locations";
-import SearchBox from "./components/SearchBox";
-import QuickChips from "./components/QuickChips";
 import TopNav from "./components/Tabs";
 import CityView from "./components/CityView";
 import MosaicView from "./components/MosaicView";
+import SideBar from "./components/SideBar";
 
 const DEFAULT_LOCATION = findLocation(DEFAULT_LOCATION_ID)!;
 
@@ -18,10 +17,12 @@ const DEFAULT_TARGET: ForecastTarget = {
 export default function App() {
   const [target, setTarget] = useState<ForecastTarget>(DEFAULT_TARGET);
   const [tab, setTab] = useState<TabKey>("city");
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
 
   function selectTarget(nextTarget: ForecastTarget) {
     setTarget(nextTarget);
     setTab("city");
+    setSidebarExpanded(false);
   }
 
   function selectCity(location: Location) {
@@ -33,27 +34,44 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={"app-shell" + (sidebarExpanded ? " app-shell-search" : "") }>
+      {!sidebarExpanded && (
+        <header className="app-bar">
+          <div className="app-bar-titles">
+            <span className="app-bar-eyebrow">IPMA · Open-Meteo</span>
+            {/* <h1 className="app-bar-title">Previsão:</h1> */}
+          </div>
+        </header>
+      )}
 
-      <header className="app-bar">
-        <div className="app-bar-titles">
-          <span className="app-bar-eyebrow">IPMA · Open-Meteo</span>
-          {/* <h1 className="app-bar-title">Previsão:</h1> */}
-        </div>
-      </header>
-
-      <TopNav active={tab} onChange={setTab} />
-      
-      {tab === "city" && (
-        <div className="search-surface">
-          <SearchBox onSelect={selectTarget} />
-          <QuickChips currentCityId={target.location?.id} onSelect={selectTarget} />
+      {!sidebarExpanded && (
+        <div className="top-controls">
+          <TopNav active={tab} onChange={setTab} />
+          {tab === "city" && (
+            <button
+              type="button"
+              className="sidebar-launcher"
+              onClick={() => setSidebarExpanded(true)}
+              aria-expanded={sidebarExpanded}
+              aria-label="Abrir pesquisa"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                <path d="M4 6h16" strokeLinecap="round" />
+                <path d="M4 12h10" strokeLinecap="round" />
+                <path d="M4 18h16" strokeLinecap="round" />
+                <path d="M9 8l-4 4 4 4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
         </div>
       )}
 
-      <main>
-        {tab === "city" && <CityView target={target} />}
-        {tab === "mosaic" && <MosaicView onSelectCity={selectCity} />}
+      {tab === "city" && sidebarExpanded && <SideBar target={target} onSelect={selectTarget} />}
+
+      <div className={"app-layout" + (tab === "city" && sidebarExpanded ? " sidebar-expanded" : " sidebar-collapsed")}>
+        <main aria-hidden={sidebarExpanded}>
+          {tab === "city" && <CityView target={target} />}
+          {tab === "mosaic" && <MosaicView onSelectCity={selectCity} />}
 
         {/* <footer>
           Previsão por cidade e Geral:{" "}
@@ -76,14 +94,13 @@ export default function App() {
           Este site não é afiliado do IPMA nem da Open-Meteo.
         </footer> */}
 
-        <footer>
-          <a href="https://about:blank" target="_blank" rel="noopener noreferrer">
-            About
-          </a>
-        </footer>
-      </main>
-
-      
+          <footer>
+            <a href="https://about:blank" target="_blank" rel="noopener noreferrer">
+              About
+            </a>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }
