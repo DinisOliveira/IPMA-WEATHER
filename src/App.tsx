@@ -37,17 +37,6 @@ export default function App() {
     <div className={"app-shell" + (sidebarExpanded ? " app-shell-search" : "") }>
       {!sidebarExpanded && (
         <header className="app-bar">
-          <div className="app-bar-titles">
-            <span className="app-bar-eyebrow">IPMA · Open-Meteo</span>
-            {/* <h1 className="app-bar-title">Previsão:</h1> */}
-          </div>
-        </header>
-      )}
-
-      {!sidebarExpanded && (
-        <div className="top-controls">
-          <TopNav active={tab} onChange={setTab} />
-          {tab === "city" && (
             <button
               type="button"
               className="sidebar-launcher"
@@ -62,11 +51,20 @@ export default function App() {
                 <path d="M9 8l-4 4 4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-          )}
+          {/* )} */}
+          <div className="app-bar-titles">
+            <span className="app-bar-eyebrow">IPMA · Open-Meteo</span>
+          </div>
+        </header>
+      )}
+
+      {!sidebarExpanded && (
+        <div className="top-controls">
+          <TopNav active={tab} onChange={setTab} />
         </div>
       )}
 
-      {tab === "city" && sidebarExpanded && <SideBar target={target} onSelect={selectTarget} />}
+      {sidebarExpanded && <SideBar target={target} onSelect={selectTarget} />}
 
       <div className={"app-layout" + (tab === "city" && sidebarExpanded ? " sidebar-expanded" : " sidebar-collapsed")}>
         <main aria-hidden={sidebarExpanded}>

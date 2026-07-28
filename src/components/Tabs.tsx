@@ -33,6 +33,7 @@ const ICONS: Record<TabKey, ReactElement> = {
 };
 
 const TABS: { key: TabKey; label: string }[] = [
+  { key: "city", label: "Localidade Escolhida" },
   { key: "mosaic", label: "Visão Geral" },
 ];
 

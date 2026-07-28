@@ -16,11 +16,8 @@ export default function SideBar({ target, onSelect }: Props) {
 					<p className="sidebar-eyebrow">Explorar localizações</p>
 					<h1 className="sidebar-title">Pesquisar previsão</h1>
 
-					<p className="sidebar-copy">
-						Procure uma cidade do IPMA ou qualquer localidade para ver previsão diária e horária.
-					</p>
 					<p className="sidebar-helper">
-						A pesquisa fecha automaticamente quando escolher um local.
+						Procure uma cidade ou localidade para ver a previsão diária e horária.
 					</p>
                 
 					<SearchBox onSelect={onSelect} />

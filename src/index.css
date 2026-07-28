@@ -238,6 +238,9 @@ button {
   z-index: 30;
   background:
   rgba(22,39,52,.90);
+  display: flex;
+  flex-direction: row-reverse;
+
 
   backdrop-filter:blur(18px);
 
