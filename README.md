@@ -1,4 +1,5 @@
 # Mosaico — previsão do tempo IPMA (React + TypeScript)
+https://dinisoliveira.github.io/IPMA-WEATHER/
 
 A Vite + React + TypeScript rewrite of the same app: Portuguese weather forecasts from
 [IPMA](https://api.ipma.pt/)'s free open-data API, fetched directly from the browser — no backend.
